@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css?v=20261204">
+    <link rel="stylesheet" href="../css/app-shell.css?v=20261204">
+</head>
+
+<body>
+
+    <div class="app-shell dashboard-container">
+        <aside class="sidebar">
+            <a class="brand" href="dashboard.html"><span class="brand-mark">E</span><span>Expense Tracker<small>Manage your finances</small></span></a>
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a class="active" aria-current="page" href="dashboard.html"><span class="nav-icon">▦</span>Dashboard</a>
+                <a href="../expenses/expenses.html"><span class="nav-icon">↗</span>Expenses</a>
+                <a href="../categories/categories.html"><span class="nav-icon">▱</span>Categories</a>
+                <a href="../accounts/accounts.html"><span class="nav-icon">▣</span>Accounts</a>
+                <a href="../history/history.html"><span class="nav-icon">◷</span>History</a>
+                <a href="../reports/reports.html"><span class="nav-icon">▥</span>Reports</a>
+            </nav>
+            <a class="logout-link" href="../authentication/login.html" data-logout><span class="nav-icon">↪</span>Logout</a>
+        </aside>
+        <div class="app-main">
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your Expense Tracker</p>
+                </div>
+            </header>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card income-card">
+                    <h3>Total Income</h3>
+                    <p id="totalIncome">₹0.00</p>
+                </div>
+
+                <div class="summary-card expense-card">
+                    <h3>Total Expenses</h3>
+                    <p id="totalExpenses">₹0.00</p>
+                </div>
+
+                <div class="summary-card opening-card">
+                    <h3>Opening Balance</h3>
+                    <p id="openingBalance">₹0.00</p>
+                </div>
+
+                <div class="summary-card balance-card">
+                    <h3>Current Balance</h3>
+                    <p id="currentBalance">₹0.00</p>
+                </div>
+
+            </section>
+
+
+            <!-- Recent Transactions -->
+            <section class="dashboard-section">
+
+                <h2>Recent Transactions</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentTransactions">
+
+                            <tr>
+                                <td colspan="5">Loading transactions...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Summary Sections -->
+            <section class="summary-sections">
+
+                <!-- Category Summary -->
+                <div class="dashboard-section">
+
+                    <h2>Category Summary</h2>
+
+                    <div id="categorySummary">
+                        <p>Loading category summary...</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Monthly Summary -->
+                <div class="dashboard-section">
+
+                    <h2>Monthly Summary</h2>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Income</th>
+                                    <th>Expenses</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="monthlySummary">
+
+                                <tr>
+                                    <td colspan="3">Loading monthly summary...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+        </div>
+    </div>
+
+
+    <!-- Dashboard JavaScript -->
+    <script src="../js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

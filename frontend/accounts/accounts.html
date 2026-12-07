@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Management - Expense Tracker</title>
+    <link rel="stylesheet" href="css/accounts.css?v=20261204">
+    <link rel="stylesheet" href="../css/app-shell.css?v=20261204">
+</head>
+<body>
+
+    <div class="app-shell">
+    <aside class="sidebar">
+            <a class="brand" href="../dashboard/dashboard.html"><span class="brand-mark">E</span><span>Expense Tracker<small>Manage your finances</small></span></a>
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a class=""  href="../dashboard/dashboard.html"><span class="nav-icon">▦</span>Dashboard</a>
+                <a class=""  href="../expenses/expenses.html"><span class="nav-icon">↗</span>Expenses</a>
+                <a class=""  href="../categories/categories.html"><span class="nav-icon">▱</span>Categories</a>
+                <a class="active" aria-current="page" href="../accounts/accounts.html"><span class="nav-icon">▣</span>Accounts</a>
+                <a class=""  href="../history/history.html"><span class="nav-icon">◷</span>History</a>
+                <a class=""  href="../reports/reports.html"><span class="nav-icon">▥</span>Reports</a>
+            </nav>
+            <a class="logout-link" href="../authentication/login.html" data-logout><span class="nav-icon">↪</span>Logout</a>
+        </aside>
+    <div class="app-main">
+        <header class="page-heading"><h1>Manage Your Accounts</h1><p>Manage your accounts</p></header>
+
+    <main class="container">
+        <section class="account-form-section">
+            <h2 id="formTitle">Add New Account</h2>
+            <form id="accountForm">
+                <div class="form-group">
+                    <label for="accountName">Account Name</label>
+                    <input type="text" id="accountName"
+                        placeholder="Example: HDFC Savings"
+                        minlength="2" maxlength="80" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountType">Account Type</label>
+                    <select id="accountType" required>
+                        <option value="">Select Account Type</option>
+                        <option value="savings">Savings</option>
+                        <option value="current">Current</option>
+                        <option value="cash">Cash</option>
+                        <option value="credit">Credit</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="openingBalance">Opening Balance (₹)</label>
+                    <input type="number" id="openingBalance"
+                        placeholder="Enter opening balance"
+                        min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="currency">Currency</label>
+                    <select id="currency" required>
+                        <option value="INR" selected>INR - Indian Rupee</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitButton">Add Account</button>
+                    <button type="button" id="cancelEditButton"
+                        style="display: none;">Cancel Edit</button>
+                </div>
+            </form>
+            <p id="message"></p>
+        </section>
+
+        <section class="account-list-section">
+            <h2>All Accounts</h2>
+            <div id="accountList">
+                <p>Loading accounts...</p>
+            </div>
+        </section>
+
+        <section class="account-balance-section">
+            <h2>Account Balance</h2>
+            <div id="accountBalance">
+                <p>Select an account to view its balance.</p>
+            </div>
+        </section>
+
+        <div class="navigation">
+            <a href="../dashboard/dashboard.html">Back to Dashboard</a>
+        </div>
+    </main>
+    </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="js/accounts.js?v=20261204-accounts"></script>
+</body>
+</html>

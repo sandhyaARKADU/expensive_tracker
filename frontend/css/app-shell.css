@@ -1,0 +1,174 @@
+:root {
+    color-scheme: dark;
+    --page: #080d1b;
+    --sidebar: #060a16;
+    --surface: #171f32;
+    --surface-soft: #111a2d;
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #f8fafc;
+    --muted: #96a5bc;
+    --accent: #22d3ee;
+    --accent-soft: rgba(34, 211, 238, 0.12);
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+    background: radial-gradient(ellipse at 80% 0%, #111d38 0, var(--page) 52%);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+}
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    width: 272px;
+    height: 100vh;
+    min-height: 560px;
+    padding: 32px 22px 24px;
+    background: rgba(5, 9, 20, 0.94);
+    border-right: 1px solid var(--border);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 4px 4px 42px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 750;
+    text-decoration: none;
+    letter-spacing: -0.03em;
+}
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid rgba(34, 211, 238, .34);
+    border-radius: 13px;
+    color: var(--accent);
+    background: linear-gradient(145deg, rgba(34,211,238,.2), rgba(59,130,246,.12));
+    font-size: 22px;
+}
+.brand small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 450; letter-spacing: 0; }
+.sidebar-nav { display: grid; gap: 10px; }
+.sidebar-nav a, .logout-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 0 15px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 560;
+    text-decoration: none;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.sidebar-nav a:hover { color: var(--text); background: rgba(148,163,184,.08); }
+.sidebar-nav a.active {
+    color: var(--accent);
+    border-color: rgba(34,211,238,.34);
+    background: linear-gradient(110deg, rgba(34,211,238,.14), rgba(59,130,246,.12));
+}
+.nav-icon { display: inline-grid; place-items: center; width: 24px; color: currentColor; font-size: 21px; line-height: 1; }
+.logout-link {
+    min-height: 54px;
+    margin-top: auto;
+    color: #fb7185;
+    border-color: rgba(244,63,94,.25);
+    background: rgba(244,63,94,.1);
+}
+.logout-link:hover { color: #fff; background: rgba(244,63,94,.22); }
+.app-main { min-width: 0; padding: 38px clamp(22px, 4vw, 64px) 52px; }
+.main-content, .container, .reports-container { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0; }
+.page-heading, .dashboard-header { margin: 0 0 30px; }
+.page-heading h1, .dashboard-header h1 { margin: 0 0 9px; color: var(--text); font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
+.page-heading p, .dashboard-header p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* Shared dark panels and data entry controls across all modules. */
+.app-main section, .app-main .summary-card, .app-main .summary-card:not(.dashboard-section) {
+    color: var(--text);
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(25,34,54,.98), rgba(17,26,45,.98));
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+.app-main .dashboard-section { padding: 25px; margin-bottom: 24px; }
+.app-main h2 { color: var(--text); }
+.app-main label { color: #dbe5f2; }
+.app-main input, .app-main select, .app-main textarea {
+    color: var(--text);
+    border: 1px solid rgba(148,163,184,.25) !important;
+    border-radius: 10px !important;
+    background: #0d1527 !important;
+}
+.app-main input::placeholder, .app-main textarea::placeholder { color: #7788a1; }
+.app-main input:focus, .app-main select:focus, .app-main textarea:focus {
+    outline: 2px solid rgba(34,211,238,.26) !important;
+    border-color: var(--accent) !important;
+}
+.app-main button {
+    min-height: 42px;
+    border: 1px solid rgba(34,211,238,.3);
+    border-radius: 10px;
+    color: #04111c;
+    background: var(--accent);
+    font-weight: 700;
+    transition: filter .18s ease, transform .18s ease;
+}
+.app-main button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.app-main #cancelEditButton, .app-main #resetButton { color: var(--text); background: #344258; border-color: var(--border); }
+.app-main #message { color: #fbbf24; }
+.app-main .table-container { border-radius: 12px; }
+.app-main table { color: #e2e8f0; }
+.app-main thead, .app-main th { color: #cbd5e1; background: rgba(148,163,184,.1) !important; }
+.app-main th, .app-main td { border-color: rgba(148,163,184,.16) !important; }
+.app-main tbody tr:hover { background: rgba(148,163,184,.07) !important; }
+.app-main td { color: #e2e8f0; }
+.app-main .category-item, .app-main .account-card, .app-main .category-card {
+    color: var(--text);
+    border-color: var(--border);
+    background: rgba(9,16,31,.62);
+}
+.app-main .navigation { text-align: left; }
+.app-main .navigation a { color: var(--accent); }
+.app-main .dashboard-header { margin-bottom: 30px; }
+.app-main .summary-card { border-left-width: 4px; }
+.app-main .summary-card h3 { color: var(--muted); }
+.app-main .summary-card p { color: var(--text); }
+.app-main .income-card { border-left-color: #22d3a6 !important; }
+.app-main .expense-card { border-left-color: #fb7185 !important; }
+.app-main .opening-card { border-left-color: #60a5fa !important; }
+.app-main .balance-card { border-left-color: #c084fc !important; }
+
+@media (max-width: 920px) {
+    .app-shell { grid-template-columns: 220px minmax(0, 1fr); }
+    .sidebar { width: 220px; padding: 26px 15px 20px; }
+    .brand { margin-left: 0; font-size: 17px; }
+    .app-main { padding: 30px 24px 40px; }
+}
+@media (max-width: 680px) {
+    .app-shell { display: block; }
+    .sidebar { position: relative; top: auto; width: 100%; height: auto; min-height: 0; padding: 15px 16px; border-right: 0; border-bottom: 1px solid var(--border); }
+    .brand { margin: 0 0 16px; }
+    .sidebar-nav { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; }
+    .sidebar-nav a { min-height: 42px; padding: 0 12px; white-space: nowrap; font-size: 13px; }
+    .nav-icon { width: 19px; font-size: 18px; }
+    .logout-link { position: absolute; top: 14px; right: 15px; min-height: 38px; margin: 0; padding: 0 10px; font-size: 13px; }
+    .logout-link .nav-icon { display: none; }
+    .app-main { padding: 25px 16px 34px; }
+    .app-main .dashboard-section { padding: 18px; }
+}

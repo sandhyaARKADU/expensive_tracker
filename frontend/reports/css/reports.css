@@ -1,0 +1,184 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+.reports-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+
+/* =====================================
+   2. PAGE HEADER
+===================================== */
+
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.reports-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.reports-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.back-btn {
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   3. SUMMARY CARDS
+===================================== */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.summary-card h3 {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.summary-card p {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.income-card p {
+    color: #198754;
+}
+
+.expense-card p {
+    color: #dc3545;
+}
+
+.balance-card p {
+    color: #2563eb;
+}
+
+
+/* =====================================
+   4. REPORT SECTIONS
+===================================== */
+
+.report-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.report-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   5. TABLE STYLES
+===================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+thead {
+    background: #f1f5f9;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+th {
+    font-weight: 600;
+    color: #444;
+}
+
+td {
+    color: #555;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+
+/* =====================================
+   6. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .reports-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-header h1 {
+        font-size: 23px;
+    }
+
+    .summary-card p {
+        font-size: 23px;
+    }
+
+    .report-section {
+        padding: 15px;
+    }
+}

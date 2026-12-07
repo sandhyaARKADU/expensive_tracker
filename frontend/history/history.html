@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction History - Expense Tracker</title>
+
+    <link rel="stylesheet" href="css/history.css?v=20261204">
+    <link rel="stylesheet" href="../css/app-shell.css?v=20261204">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+    <!-- Page Header -->
+    <aside class="sidebar">
+            <a class="brand" href="../dashboard/dashboard.html"><span class="brand-mark">E</span><span>Expense Tracker<small>Manage your finances</small></span></a>
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a class=""  href="../dashboard/dashboard.html"><span class="nav-icon">▦</span>Dashboard</a>
+                <a class=""  href="../expenses/expenses.html"><span class="nav-icon">↗</span>Expenses</a>
+                <a class=""  href="../categories/categories.html"><span class="nav-icon">▱</span>Categories</a>
+                <a class=""  href="../accounts/accounts.html"><span class="nav-icon">▣</span>Accounts</a>
+                <a class="active" aria-current="page" href="../history/history.html"><span class="nav-icon">◷</span>History</a>
+                <a class=""  href="../reports/reports.html"><span class="nav-icon">▥</span>Reports</a>
+            </nav>
+            <a class="logout-link" href="../authentication/login.html" data-logout><span class="nav-icon">↪</span>Logout</a>
+        </aside>
+    <div class="app-main">
+        <header class="page-heading"><h1>Review Your Transactions</h1><p>Review your transactions</p></header>
+
+    <main class="container">
+
+        <!-- History Filters Section -->
+        <section class="filter-section">
+
+            <h2>Filter Transactions</h2>
+
+            <form id="filterForm">
+
+                <div class="form-group">
+                    <label for="search">Search by Title</label>
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Enter transaction title"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionType">Transaction Type</label>
+                    <select id="transactionType">
+                        <option value="">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+               <div class="form-group">
+    <label for="category">Category</label>
+
+    <select id="category">
+        <option value="">All Categories</option>
+    </select>
+</div>
+
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="filterButton">
+                        Apply Filters
+                    </button>
+
+                    <button type="button" id="resetButton">
+                        Reset Filters
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+        <!-- Transaction History Section -->
+        <section class="history-section">
+
+            <h2>Transaction History</h2>
+
+            <div class="table-container">
+
+                <table id="historyTable">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="7">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+    </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="js/history.js"></script>
+
+</body>
+</html>
